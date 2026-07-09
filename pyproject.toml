@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jlens-faster-fitting"
+version = "0.1.0"
+description = "A faster, numerics-identical drop-in for the Jacobian lens fitting loop"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "Toan Doan" }]
+keywords = ["interpretability", "jacobian-lens", "cuda-graphs", "pytorch"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# jlens is a runtime dependency, but it is not published to PyPI. Install it
+# from source first; see the README.
+dependencies = ["torch>=2.4"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Upstream = "https://github.com/anthropics/jacobian-lens"
+
+[tool.setuptools]
+packages = ["jlens_faster_fitting"]
+
+[tool.setuptools.package-data]
+jlens_faster_fitting = ["py.typed"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
