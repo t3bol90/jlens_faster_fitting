@@ -1,0 +1,16 @@
+jlens-faster-fitting
+Copyright 2026 Toan Doan
+
+The original work in this repository is licensed under the Apache License,
+Version 2.0.
+
+This repository also includes portions of software developed at Anthropic PBC.
+
+`jlens_faster_fitting/fitting.py` is a derivative work of `jlens/fitting.py`
+from the jacobian-lens reference implementation
+(https://github.com/anthropics/jacobian-lens), Copyright 2026 Anthropic PBC,
+licensed under the Apache License, Version 2.0. The estimator, its reduction
+order and its validation logic are unchanged; the rewrite concerns only where
+intermediate results are accumulated and how the backward passes are enqueued.
+
+`tests/tiny.py` is vendored from the same project, under the same license.
